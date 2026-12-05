@@ -1,213 +1,665 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- GOOGLE FONTS -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-    <!-- FIM GOOGLE FONTES -->
-    <!-- BOOTSTRAP ICONS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-    <!-- FIM BOOTSTRAP ICONS -->
-    <link rel="stylesheet" href="style.css">
-
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Guilherme Ferreira Velloso — Portfólio</title>
+    <meta
+      name="description"
+      content="Portfólio de Guilherme Ferreira Velloso, estudante de Engenharia de Software. Conheça o EcoFlow Manager, sua formação e as tecnologias que utiliza."
+    />
+    <meta
+      property="og:title"
+      content="Guilherme Ferreira Velloso — Portfólio"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta
+      property="og:description"
+      content="Engenharia de Software, desenvolvimento de sistemas e monitoramento solar com IoT."
+    />
+    <meta property="og:image" content="assets/guilherme.webp" />
+    <link rel="icon" href="assets/gv.svg" />
+    <script>
+      try {
+        const t = localStorage.getItem("gv-theme");
+        if (t === "dark" || t === "light")
+          document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
-
-    <title>PORTFÓLIO</title>
-</head>
-<body>
-    
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
     <header>
-        <div class="interface">
-            <div class="logo">
-                <a href="#">
-                    <img src="imagens/" alt="">
-                </a>
-            </div><!--logo-->
-
-            <nav class="menu-desktop">
-                <ul>
-                    <li><a href="#">Início</a></li>
-                    <li><a href="#">Especialidades</a></li>
-                    <li><a href="#">Sobre</a></li>
-                    <li><a href="#">Projetos</a></li>
-                </ul>
-            </nav>
-
-            <div class="btn-contato">
-                <a href="#">
-                    <button>Contato</button>
-                </a>
-            </div><!--btn-contato-->
-
-            <div class="btn-abrir-menu" id="btn-menu">
-                <i class="bi bi-list"></i>
-            </div>
-
-            <div class="menu-mobile" id="menu-mobile">
-                <div class="btn-fechar">
-                    <i class="bi bi-x-lg"></i>
-                </div>
-
-                <nav>
-                    <ul>
-                        <li><a href="#">Início</a></li>
-                        <li><a href="#">Especialidades</a></li>
-                        <li><a href="#">Sobre</a></li>
-                        <li><a href="#">Projetos</a></li>
-                        <li><a href="#">Contato</a></li>
-                    </ul>
-                </nav>
-
-            </div><!--menu-mobile-->
-            <div class="overlay-menu" id="overlay-menu"></div>
-        </div><!--interface-->
+      <div class="wrap bar">
+        <a class="brand" href="#inicio" aria-label="Guilherme Velloso, início"
+          ><img src="assets/gv.svg" width="38" height="38" alt="" />Guilherme
+          Velloso<span>.</span></a
+        >
+        <nav id="nav" aria-label="Principal">
+          <a href="#inicio">Início</a><a href="#sobre">Sobre mim</a
+          ><a href="#skills">Skills</a><a href="#projetos">Projetos</a
+          ><a href="#contato">Contato</a>
+        </nav>
+        <div class="switches">
+          <button id="theme" aria-label="Alternar tema">
+            <svg
+              class="moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M20.5 14A8.8 8.8 0 0 1 10 3.5a8.9 8.9 0 1 0 10.5 10.5Z"
+              ></path></svg
+            ><svg
+              class="sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+              ></path>
+            </svg></button
+          ><button
+            id="hamb"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            aria-controls="nav"
+          >
+            <i
+              aria-hidden="true"
+              class="icon"
+              style="--icon: url(&quot;assets/icons/menu.svg&quot;)"
+            ></i>
+          </button>
+        </div>
+      </div>
     </header>
-
-    <main>
-        <section class="topo-do-site">
-            <div class="interface">
-                <div class="flex">
-                    <div class="txt-topo-site">
-                        <h1>PORTFÓLIO PESSOAL<span>.</span></h1>
-                        <p>Estou pronto para enfrentar novos desafios e colocar em prática meus conhecimentos em desenvolvimento web. Com habilidades em HTML, CSS e JavaScript, estou comprometido em criar soluções criativas e eficazes..</p>
-
-                        <div class="btn-contato">
-                            <a href="#">
-                                <button>Entre em contato</button>
-                            </a>
-                        </div>
-                    </div><!--txt-topo-site-->
-
-                    <div class="img-topo-site">
-                        <img src="imagens/" alt="">
-                    </div><!--img-topo-site-->
-                </div><!--flex-->
-            </div><!--interface-->
-        </section><!--topo-do-site-->
-
-        <section class="especiliadades">
-            <div class="interface">
-                <h2 class="titulo">MINHAS <span>ESPECIALIDADES.</span></h2>
-                <div class="flex">
-                    <div class="especialidades-box">
-                        <i class="bi bi-filetype-html"></i>
-                        <h3>HTML</h3>
-                        <p>Conhecimento avançado em HTML para construir a estrutura de páginas web, criando uma base sólida para o conteúdo e garantindo a compatibilidade e acessibilidade em diferentes dispositivos e navegadores.</p>
-                    </div><!--especialidades-box-->
-
-                    <div class="especialidades-box">
-                        <i class="bi bi-filetype-css"></i>
-                        <h3>CSS</h3>
-                        <p>Experiência em CSS para criar designs responsivos e visualmente atrativos, utilizando técnicas de layout como Flexbox e Grid, além de estilizar páginas web com foco em usabilidade e acessibilidade.</p>
-                    </div><!--especialidades-box-->
-
-                    <div class="especialidades-box">
-                        <i class="bi bi-filetype-js"></i>
-                        <h3>JAVA SCRIPT</h3>
-                        <p>Habilidade em JavaScript para implementar funcionalidades dinâmicas em páginas web, como interação com o usuário e manipulação de eventos, criando experiências interativas e eficientes..</p>
-                    </div><!--especialidades-box-->
-                </div><!--flex-->
-            </div><!--interface-->
-        </section><!--especiliadades-->
-
-        <section class="sobre">
-            <div class="interface">
-                <div class="flex">
-                    <div class="img-sobre">
-                        <img src="imagens/" alt="">
-                    </div><!--img-sobre-->
-
-                    <div class="txt-sobre">
-                        <h2>OLÁ!!! <span>GUILHERME.</span></h2>
-                        <p>Sou um estudante de Engenharia de Software com 19 anos,  por tecnologia e desenvolvimento web. Ao longo do meu curso, tenho adquirido habilidades em linguagens como HTML, CSS e JavaScript, com foco na criação de sites e aplicações dinâmicas e responsivas. Busco sempre aprender novas tecnologias e me desafiar com projetos inovadores. Estou em busca de oportunidades para aplicar meus conhecimentos e expandir minha experiência no campo da engenharia de software, contribuindo para soluções tecnológicas de impacto.</p>
-                        
-                        <div class="btn-social">
-                            <a href="https://www.instagram.com/guilhermefvelloso/" target="_blank">
-                                <button><i class="bi bi-instagram"></i></button>
-                            </a>
-                            <a href="https://github.com/Guilhermefvelloso" target="_blank">
-                                <button><i class="bi bi-github"></i></button>
-                            </a>
-                            <a href="https://x.com/Neon21Y" target="_blank">
-                                <button><i class="bi bi-twitter"></i></button>
-                            </a>
-                        </div><!--btn-social-->
-                    </div><!--txt-sobre-->
-                </div><!--flex-->
-            </div><!--interface-->
-        </section><!--sobre-->
-
-        <section class="portfolio">
-            <div class="interface">
-                <h2 class="titulo">MEU <span>PORTFÓLIO.</span></h2>
-                <div class="flex">
-                    <div class="img-port" style="background-image: url(imagens/imagem.jpg);">
-                        <div class="overlay">Projeto 1</div>
-                    </div>
-                    <div class="img-port">
-                        <video autoplay muted loop>
-                            <source src="neeon.mp4.mp4" type="video/mp4">
-                        </video>
-                        <div class="overlay">Projeto 2</div>
-                    </div>
-                    
-                    <div class="img-port">
-                        <video autoplay muted loop>
-                            <source src="Godofwar1.mp4" type="video/mp4">
-                        </video>
-                        <div class="overlay">Projeto 3</div>
-                    </div>
-                    
-                </div><!--flex-->
-            </div><!--interface-->
-        </section><!--portfolio-->
-
-        <section class="formulario">
-            <div class="interface">
-                <h2 class="titulo">FALA <span>COMIGO.</span></h2>
-
-                <form action="">
-                    <input type="text" name="" id="" placeholder="Seu nome completo:" required>
-                    <input type="text" name="" id="" placeholder="Seu e-mail:" required>
-                    <input type="text" name="" id="" placeholder="Seu celular:">
-                    <textarea name="" id="" placeholder="Sua mensagem" required></textarea>
-                    <div class="btn-enviar"><input type="submit" value="ENVIAR"></div>
-                </form>
-            </div><!--interface-->
-        </section><!--formulario-->
-
+    <main id="conteudo">
+      <section id="inicio" class="hero">
+        <div class="wrap">
+          <div class="rail">
+            <span>01 / 05</span><span>Portfólio pessoal</span>
+          </div>
+        </div>
+        <div class="wrap hero-grid">
+          <div class="intro">
+            <h1 aria-label="Guilherme Ferreira Velloso">
+              <span class="wordmask"><span>Guilherme</span></span
+              ><span class="wordmask"
+                ><span><em>Velloso.</em></span></span
+              >
+            </h1>
+            <div class="byline">
+              <img
+                src="assets/guilherme.webp"
+                width="64"
+                height="76"
+                alt="Retrato de Guilherme Ferreira Velloso"
+              />
+              <p class="role">
+                Engenharia de Software <b>|</b> Tecnologia e Desenvolvimento
+              </p>
+            </div>
+            <p class="lead">
+              Sou estudante de Engenharia de Software. Uso programação, dados e
+              inteligência artificial para entender problemas e construir
+              soluções.
+            </p>
+            <div class="actions">
+              <a class="btn primary" href="#projetos"
+                >Ver projetos
+                <i
+                  aria-hidden="true"
+                  class="icon"
+                  style="--icon: url(&quot;assets/icons/arrow-down.svg&quot;)"
+                ></i></a
+              ><a
+                class="btn"
+                href="assets/curriculo.pdf"
+                download="Curriculo_Guilherme_Velloso.pdf"
+                ><i
+                  aria-hidden="true"
+                  class="icon"
+                  style="--icon: url(&quot;assets/icons/download.svg&quot;)"
+                ></i>
+                Baixar currículo</a
+              >
+            </div>
+            <div class="social">
+              <a
+                href="https://www.linkedin.com/in/guilhermefrvelloso"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+                ><i
+                  aria-hidden="true"
+                  class="icon"
+                  style="
+                    --icon: url(&quot;assets/icons/social-linkedin.svg&quot;);
+                  "
+                ></i></a
+              ><a
+                href="https://github.com/Guilhermefvelloso"
+                aria-label="GitHub"
+                title="GitHub"
+                ><i
+                  aria-hidden="true"
+                  class="icon"
+                  style="
+                    --icon: url(&quot;assets/icons/social-github.svg&quot;);
+                  "
+                ></i></a
+              ><a
+                href="https://www.instagram.com/guilhermefvelloso/"
+                aria-label="Instagram"
+                title="Instagram"
+                ><i
+                  aria-hidden="true"
+                  class="icon"
+                  style="
+                    --icon: url(&quot;assets/icons/social-instagram.svg&quot;);
+                  "
+                ></i></a
+              ><a
+                href="mailto:guilhermefrvelloso@gmail.com"
+                aria-label="E-mail"
+                title="E-mail"
+                ><i
+                  aria-hidden="true"
+                  class="icon"
+                  style="--icon: url(&quot;assets/icons/mail.svg&quot;)"
+                ></i
+              ></a>
+            </div>
+          </div>
+          <div class="plate" aria-hidden="true">
+            <div class="model">
+              <img src="assets/trifolio.webp" width="885" height="704" alt="" />
+            </div>
+          </div>
+        </div>
+        <div class="wrap next">
+          <a href="#sobre"
+            >Explore meu portfólio <span aria-hidden="true">↓</span></a
+          >
+        </div>
+      </section>
+      <section id="sobre" class="block">
+        <div class="wrap">
+          <div class="rail"><span>02 / 05</span><span>Perfil</span></div>
+        </div>
+        <div class="wrap about">
+          <h2>
+            <span class="wordmask"
+              ><span>Sobre <em>mim.</em></span></span
+            >
+          </h2>
+          <div>
+            <p class="statement">
+              Sou estudante de <em>Engenharia de Software</em> na Universidade
+              de Vassouras, com formação técnica em Informática pela FAETEC.
+            </p>
+            <p>
+              Tenho conhecimentos em desenvolvimento de sistemas, programação,
+              bancos de dados e inteligência artificial. Busco constantemente
+              aprimorar minhas habilidades e aplicar a tecnologia na construção
+              de soluções para problemas reais.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="skills" class="block tinted">
+        <div class="wrap">
+          <div class="rail">
+            <span>03 / 05</span><span>Repertório técnico</span>
+          </div>
+        </div>
+        <div class="wrap skills">
+          <div>
+            <h2>
+              <span class="wordmask"
+                ><span>Skills &amp;<br /><em>tecnologias.</em></span></span
+              >
+            </h2>
+            <p>
+              Da primeira linha de código à infraestrutura que mantém uma
+              aplicação no ar.
+            </p>
+          </div>
+          <div class="catalog">
+            <div class="group">
+              <h3>Linguagens</h3>
+              <ul>
+                <li style="--i: 0">
+                  <img
+                    src="assets/icons/java.svg"
+                    width="27"
+                    height="27"
+                    loading="lazy"
+                    alt=""
+                  />Java
+                </li>
+                <li style="--i: 1">
+                  <img
+                    src="assets/icons/python.svg"
+                    width="27"
+                    height="27"
+                    loading="lazy"
+                    alt=""
+                  />Python
+                </li>
+                <li style="--i: 2">
+                  <img
+                    src="assets/icons/javascript.svg"
+                    width="27"
+                    height="27"
+                    loading="lazy"
+                    alt=""
+                  />JavaScript
+                </li>
+                <li style="--i: 3">
+                  <img
+                    src="assets/icons/php.svg"
+                    width="27"
+                    height="27"
+                    loading="lazy"
+                    alt=""
+                  />PHP
+                </li>
+                <li style="--i: 4">
+                  <img
+                    src="assets/icons/html5.svg"
+                    width="27"
+                    height="27"
+                    loading="lazy"
+                    alt=""
+                  />HTML5
+                </li>
+                <li style="--i: 5">
+                  <img
+                    src="assets/icons/css3.svg"
+                    width="27"
+                    height="27"
+                    loading="lazy"
+                    alt=""
+                  />CSS3
+                </li>
+                <li style="--i: 6">
+                  <img
+                    src="assets/icons/database.svg"
+                    width="27"
+                    height="27"
+                    loading="lazy"
+                    alt=""
+                  />SQL
+                </li>
+              </ul>
+            </div>
+            <div class="group">
+              <h3>Frameworks e tecnologias</h3>
+              <ul>
+                <li style="--i: 0">
+                  <img
+                    src="assets/icons/react.svg"
+                    width="27"
+                    height="27"
+                    loading="lazy"
+                    alt=""
+                  />React
+                </li>
+                <li style="--i: 1">
+                  <img
+                    src="assets/icons/nodejs.svg"
+                    width="27"
+                    height="27"
+                    loading="lazy"
+                    alt=""
+                  />Node.js
+                </li>
+                <li style="--i: 2">
+                  <img
+                    src="assets/icons/express.svg"
+                    width="27"
+                    height="27"
+                    loading="lazy"
+                    alt=""
+                  />Express.js
+                </li>
+                <li style="--i: 3">
+                  <img
+                    src="assets/icons/spring.svg"
+                    width="27"
+                    height="27"
+                    loading="lazy"
+                    alt=""
+                  />Spring Boot
+                </li>
+                <li style="--i: 4">
+                  <img
+                    src="assets/icons/flask.svg"
+                    width="27"
+                    height="27"
+                    loading="lazy"
+                    alt=""
+                  />Flask
+                </li>
+                <li style="--i: 5">
+                  <img
+                    src="assets/icons/network.svg"
+                    width="27"
+                    height="27"
+                    loading="lazy"
+                    alt=""
+                  />APIs REST
+                </li>
+                <li style="--i: 6">
+                  <img
+                    src="assets/icons/socketio.svg"
+                    width="27"
+                    height="27"
+                    loading="lazy"
+                    alt=""
+                  />Socket.IO
+                </li>
+              </ul>
+            </div>
+            <div class="group">
+              <h3>Bancos de dados e infraestrutura</h3>
+              <ul>
+                <li style="--i: 0">
+                  <img
+                    src="assets/icons/postgresql.svg"
+                    width="27"
+                    height="27"
+                    loading="lazy"
+                    alt=""
+                  />PostgreSQL
+                </li>
+                <li style="--i: 1">
+                  <img
+                    src="assets/icons/sqlite.svg"
+                    width="27"
+                    height="27"
+                    loading="lazy"
+                    alt=""
+                  />SQLite
+                </li>
+                <li style="--i: 2">
+                  <img
+                    src="assets/icons/docker.svg"
+                    width="27"
+                    height="27"
+                    loading="lazy"
+                    alt=""
+                  />Docker
+                </li>
+                <li style="--i: 3">
+                  <img
+                    src="assets/icons/vercel.svg"
+                    width="27"
+                    height="27"
+                    loading="lazy"
+                    alt=""
+                  />Vercel
+                </li>
+                <li style="--i: 4">
+                  <img
+                    src="assets/icons/neon.svg"
+                    width="27"
+                    height="27"
+                    loading="lazy"
+                    alt=""
+                  />Neon
+                </li>
+                <li style="--i: 5">
+                  <img
+                    src="assets/icons/render.svg"
+                    width="27"
+                    height="27"
+                    loading="lazy"
+                    alt=""
+                  />Render
+                </li>
+              </ul>
+            </div>
+            <div class="group">
+              <h3>Ferramentas e engenharia</h3>
+              <ul>
+                <li style="--i: 0">
+                  <img
+                    src="assets/icons/git.svg"
+                    width="27"
+                    height="27"
+                    loading="lazy"
+                    alt=""
+                  />Git
+                </li>
+                <li style="--i: 1">
+                  <img
+                    src="assets/icons/github.svg"
+                    width="27"
+                    height="27"
+                    loading="lazy"
+                    alt=""
+                  />GitHub
+                </li>
+                <li style="--i: 2">
+                  <img
+                    src="assets/icons/maven.svg"
+                    width="27"
+                    height="27"
+                    loading="lazy"
+                    alt=""
+                  />Maven
+                </li>
+                <li style="--i: 3">
+                  <img
+                    src="assets/icons/junit.svg"
+                    width="27"
+                    height="27"
+                    loading="lazy"
+                    alt=""
+                  />JUnit
+                </li>
+                <li style="--i: 4">
+                  <img
+                    src="assets/icons/postman.svg"
+                    width="27"
+                    height="27"
+                    loading="lazy"
+                    alt=""
+                  />Postman
+                </li>
+                <li style="--i: 5">
+                  <img
+                    src="assets/icons/brain-circuit.svg"
+                    width="27"
+                    height="27"
+                    loading="lazy"
+                    alt=""
+                  />Inteligência Artificial
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="projetos" class="block">
+        <div class="wrap">
+          <div class="rail"><span>04 / 05</span><span>Projetos</span></div>
+        </div>
+        <div class="wrap">
+          <h2>
+            <span class="wordmask"
+              ><span>Projeto em <em>foco.</em></span></span
+            >
+          </h2>
+          <article class="project featured">
+            <div class="project-text">
+              <p class="eyebrow">Projeto 01 / Energia solar · IoT</p>
+              <h3>EcoFlow Manager</h3>
+              <p>
+                <strong>EcoFlow Manager</strong>, uma plataforma de
+                monitoramento e gerenciamento de energia solar baseada em IoT. O
+                projeto envolve desenvolvimento full-stack, integração com APIs
+                externas, banco de dados, monitoramento em tempo real e análise
+                de dados de geração de energia.
+              </p>
+              <p class="stack">
+                HTML · CSS · JavaScript · Node.js · Express.js · PostgreSQL ·
+                Docker · Socket.IO · ESP32 · Open-Meteo
+              </p>
+              <div class="actions">
+                <a
+                  class="btn primary"
+                  href="https://ecoflow-manager.vercel.app/"
+                  >Abrir projeto
+                  <i
+                    aria-hidden="true"
+                    class="icon"
+                    style="
+                      --icon: url(&quot;assets/icons/arrow-up-right.svg&quot;);
+                    "
+                  ></i></a
+                ><a
+                  class="text-link"
+                  href="https://github.com/Guilhermefvelloso/ecoflow-manager"
+                  >Repositório
+                  <i
+                    aria-hidden="true"
+                    class="icon"
+                    style="
+                      --icon: url(&quot;assets/icons/arrow-up-right.svg&quot;);
+                    "
+                  ></i
+                ></a>
+              </div>
+            </div>
+            <div class="gallery">
+              <div class="framebar">
+                <span>EcoFlow Manager</span
+                ><span id="frame-name" aria-live="polite">Visão geral</span>
+              </div>
+              <button
+                type="button"
+                class="preview"
+                aria-label="Percorrer imagem de EcoFlow Manager"
+                aria-pressed="false"
+              >
+                <span class="crop"
+                  ><img
+                    src="assets/ecoflow.webp"
+                    loading="lazy"
+                    alt="Visão geral da plataforma de monitoramento solar" /></span
+                ><span class="preview-label"
+                  ><i
+                    aria-hidden="true"
+                    class="icon"
+                    style="--icon: url(&quot;assets/icons/arrow-down.svg&quot;)"
+                  ></i>
+                  Percorrer imagem</span
+                >
+              </button>
+              <div class="frames" aria-label="Capturas do EcoFlow Manager">
+                <button
+                  type="button"
+                  data-frame="ecoflow"
+                  data-alt="Visão geral da plataforma de monitoramento solar"
+                  aria-pressed="true"
+                >
+                  <small>01</small> Visão geral</button
+                ><button
+                  type="button"
+                  data-frame="geracao"
+                  data-alt="Potencial solar estimado, curva horária e comparação de dois dias no EcoFlow"
+                  aria-pressed="false"
+                >
+                  <small>02</small> Geração</button
+                ><button
+                  type="button"
+                  data-frame="clima"
+                  data-alt="Tela de clima e previsão do EcoFlow"
+                  aria-pressed="false"
+                >
+                  <small>03</small> Previsão
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="contato" class="block contact">
+        <div class="wrap">
+          <div class="rail"><span>05 / 05</span><span>Contato</span></div>
+        </div>
+        <div class="wrap">
+          <h2>
+            <span class="wordmask"
+              ><span>Vamos <em>conversar?</em></span></span
+            >
+          </h2>
+          <p>
+            Para falar sobre tecnologia, projetos ou oportunidades, me escreva.
+          </p>
+          <div class="email">
+            <a href="mailto:guilhermefrvelloso@gmail.com"
+              >guilhermefrvelloso@gmail.com</a
+            ><button id="copy" aria-label="Copiar e-mail" title="Copiar e-mail">
+              <i
+                aria-hidden="true"
+                class="icon"
+                style="--icon: url(&quot;assets/icons/copy.svg&quot;)"
+              ></i>
+            </button>
+          </div>
+          <span id="feedback" role="status"></span>
+          <div class="contact-links">
+            <a href="https://www.linkedin.com/in/guilhermefrvelloso"
+              ><i
+                aria-hidden="true"
+                class="icon"
+                style="
+                  --icon: url(&quot;assets/icons/social-linkedin.svg&quot;);
+                "
+              ></i>
+              LinkedIn ↗</a
+            ><a href="https://github.com/Guilhermefvelloso"
+              ><i
+                aria-hidden="true"
+                class="icon"
+                style="--icon: url(&quot;assets/icons/social-github.svg&quot;)"
+              ></i>
+              GitHub ↗</a
+            ><a href="https://www.instagram.com/guilhermefvelloso/"
+              ><i
+                aria-hidden="true"
+                class="icon"
+                style="
+                  --icon: url(&quot;assets/icons/social-instagram.svg&quot;);
+                "
+              ></i>
+              Instagram ↗</a
+            >
+          </div>
+        </div>
+      </section>
     </main>
-
     <footer>
-        <div class="interface">
-            <div class="line-footer">
-                <div class="flex">
-                    <div class="l   ogo-footer">
-                        <img src="imagens/" alt="">
-                    </div><!--logo-footer-->
-                    <div class="btn-social">
-                        <a href="https://www.instagram.com/guilhermefvelloso/" target="_blank">
-                            <button><i class="bi bi-instagram"></i></button>
-                        </a>
-                        <a href="https://github.com/Guilhermefvelloso" target="_blank">
-                            <button><i class="bi bi-github"></i></button>
-                        </a>
-                        <a href="https://x.com/Neon21Y" target="_blank">
-                            <button><i class="bi bi-twitter"></i></button>
-                        </a>
-                    </div><!--btn-social-->
-                    
-                </div>
-            </div><!--line-footer-->
-
-            <div class="line-footer borda">
-                <p><i class="bi bi-envelope-fill"></i> <a href="mailto:pbiguixd@gmail.com">pbiguixd@gmail.com</a></p>
-            </div><!--line-footer-->
-        </div><!--interface-->
+      <div class="wrap">
+        <span>Guilherme Ferreira Velloso</span
+        ><a href="#inicio">Voltar ao início ↑</a>
+      </div>
     </footer>
-
-</body>
+  </body>
 </html>
