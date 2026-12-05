@@ -4,6 +4,8 @@ Portfólio pessoal desenvolvido para apresentar minha trajetória em Engenharia 
 
 O projeto possui uma identidade visual moderna, com design editorial, elementos tridimensionais, animações interativas e uma interface responsiva.
 
+**Site publicado:** https://portfolio-guilhermefevelloso.vercel.app/
+
 ## Tecnologias utilizadas
 
 - HTML5
