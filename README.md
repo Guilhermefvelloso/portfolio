@@ -11,6 +11,9 @@ O projeto possui uma identidade visual moderna, com design editorial, elementos 
 - HTML5
 - CSS3
 - JavaScript
+- Three.js
+- GSAP
+- ScrollTrigger
 - Git e GitHub
 - Vercel
 
@@ -20,10 +23,12 @@ O projeto possui uma identidade visual moderna, com design editorial, elementos 
 - Design responsivo para computadores, tablets e smartphones.
 - Alternância entre tema claro e escuro.
 - Armazenamento da preferência de tema com LocalStorage.
-- Animações durante a rolagem da página.
-- Elemento visual tridimensional animado.
-- Apresentação de habilidades e tecnologias.
-- Galeria interativa de projetos.
+- Animações cinematográficas sincronizadas com a rolagem.
+- Objeto tridimensional interativo com rotação, iluminação e inércia.
+- Tipografia interativa nos títulos das seções.
+- Iluminação dinâmica que acompanha o cursor.
+- Cards de tecnologias com profundidade e interação por proximidade.
+- Galeria interativa de projetos com perspectiva tridimensional.
 - Movimento vertical das imagens ao passar o mouse.
 - Download do currículo em PDF.
 - Integração com redes sociais.
@@ -45,6 +50,9 @@ O projeto envolve desenvolvimento full-stack, integração com APIs externas, ba
 - `style.css` — Identidade visual, responsividade e animações.
 - `script.js` — Interações e funcionalidades.
 - `assets/` — Imagens, ícones, fontes e currículo.
+- `assets/knot.js` — Renderização e interação do objeto tridimensional.
+- `assets/choreography.js` — Animações de rolagem e interação dos títulos.
+- `assets/vendor/` — Three.js, GSAP e ScrollTrigger, com seus avisos de licença.
 - `.vercelignore` — Configuração de arquivos ignorados na publicação.
 
 
