@@ -1,13 +1,11 @@
-import * as THREE from "./vendor/three.js";
+
 
 const plate = document.querySelector(".plate");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const scheme = matchMedia("(prefers-color-scheme: dark)");
 
-function buildKnot() {
-  const canvas = document.createElement("canvas");
-  const context = canvas.getContext("webgl2", {alpha:true, antialias:true, powerPreference:"low-power"});
-  if (!context) return;
+function buildKnot(THREE, canvas, context) {
+
   const renderer = new THREE.WebGLRenderer({canvas, context, alpha:true, antialias:true});
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -133,4 +131,30 @@ function buildKnot() {
   plate.append(canvas);
   palette();resize();
 }
-try {buildKnot()} catch {plate.classList.remove("has-knot")}
+// Leave the existing image visible until the scene has painted its first frame.
+let inView = false, queued = false, started = false;
+function scheduleScene() {
+  if (!inView || document.hidden || queued || started) return;
+  queued = true;
+  const initialize = async () => {
+    queued = false;
+    if (!inView || document.hidden || started) return;
+    started = true;
+    visibility.disconnect();
+    document.removeEventListener("visibilitychange", scheduleScene);
+    try {
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("webgl2", {alpha:true, antialias:true, powerPreference:"low-power"});
+      if (context) buildKnot(await import("./vendor/three.js"), canvas, context);
+    } catch { plate.classList.remove("has-knot"); }
+  };
+  if ("requestIdleCallback" in window) requestIdleCallback(initialize,{timeout:650});
+  else setTimeout(initialize,32);
+}
+const visibility = new IntersectionObserver(([entry]) => {
+  inView = entry.isIntersecting;
+  scheduleScene();
+});
+// Give the hero text, local fonts and fallback image their first paint.
+setTimeout(() => visibility.observe(plate), Math.max(0, 850 - performance.now()));
+document.addEventListener("visibilitychange",scheduleScene);

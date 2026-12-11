@@ -1,6 +1,9 @@
 const root = document.documentElement;
 const theme = document.querySelector("#theme");
 const system = matchMedia("(prefers-color-scheme: dark)");
+function localText(portuguese, english) {
+  return root.lang.startsWith("en") ? english : portuguese;
+}
 function syncTheme() {
   const dark = root.dataset.theme
     ? root.dataset.theme === "dark"
@@ -8,23 +11,43 @@ function syncTheme() {
   theme.dataset.dark = dark;
   theme.setAttribute(
     "aria-label",
-    dark ? "Ativar tema claro" : "Ativar tema escuro",
+    dark ? localText("Ativar tema claro", "Switch to light theme") : localText("Ativar tema escuro", "Switch to dark theme"),
   );
 }
 syncTheme();
 system.addEventListener("change", syncTheme);
-theme.addEventListener("click", () => {
+function toggleTheme() {
   root.dataset.theme = theme.dataset.dark === "true" ? "light" : "dark";
   try {
     localStorage.setItem("gv-theme", root.dataset.theme);
   } catch {}
   syncTheme();
+}
+let changingTheme = false;
+theme.addEventListener("click", () => {
+  if (changingTheme) return;
+  if (motion.matches || !document.startViewTransition) {
+    toggleTheme();
+    return;
+  }
+  const rect = theme.getBoundingClientRect();
+  const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
+  const radius = Math.hypot(Math.max(x, innerWidth-x), Math.max(y, innerHeight-y));
+  root.style.setProperty("--theme-origin", x+"px "+y+"px");
+  root.style.setProperty("--theme-radius", Math.ceil(radius)+"px");
+  root.classList.add("switching-theme");
+  changingTheme = true;
+  const transition = document.startViewTransition(toggleTheme);
+  transition.finished.finally(() => {
+    changingTheme = false;
+    root.classList.remove("switching-theme");
+  });
 });
 const nav = document.querySelector("#nav");
 const menu = document.querySelector("#hamb");
 function setMenu(open) {
   menu.setAttribute("aria-expanded", open);
-  menu.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+  menu.setAttribute("aria-label", open ? localText("Fechar menu", "Close menu") : localText("Abrir menu", "Open menu"));
   nav.classList.toggle("open", open);
 }
 menu.addEventListener("click", () =>
@@ -34,9 +57,7 @@ nav.addEventListener("click", (e) => {
   const link = e.target.closest("a");
   if (!link) return;
   setMenu(false);
-  const heading = document.querySelector(link.hash).querySelector("h1,h2");
-  heading.tabIndex = -1;
-  heading.focus({ preventScroll: true });
+
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && nav.classList.contains("open")) {
@@ -52,8 +73,10 @@ const sections = links.map((link) => document.querySelector(link.hash));
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const hero = document.querySelector(".hero");
 const model = document.querySelector(".model");
+const topLink = document.querySelector("#back-top");
 let scheduled = false;
 function markSection() {
+  topLink.hidden = scrollY < innerHeight * .8;
   if (!motion.matches && scrollY <= hero.offsetHeight + innerHeight) {
     model.style.setProperty("--shift", Math.min(24, scrollY * 0.07) + "px");
   }
@@ -101,22 +124,45 @@ document.querySelector("#copy").addEventListener("click", async () => {
   const feedback = document.querySelector("#feedback");
   try {
     await navigator.clipboard.writeText(email);
-    feedback.textContent = "E-mail copiado";
+    feedback.textContent = localText("E-mail copiado", "Email copied");
     document.querySelector("#copy").classList.add("copied");
   } catch {
+    document.querySelector("#copy").classList.remove("copied");
     const range = document.createRange();
     range.selectNodeContents(document.querySelector(".email a"));
     const selection = getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
     feedback.textContent =
-      "E-mail selecionado. Use o comando Copiar do dispositivo.";
+      localText("E-mail selecionado. Use o comando Copiar do dispositivo.", "Email selected. Use your device’s Copy command.");
   }
 });
 const gallery = document.querySelector(".gallery");
 const frames = gallery.querySelectorAll("[data-frame]");
+const frameControls = Array.from(frames);
 const preview = gallery.querySelector(".preview");
 const capture = preview.querySelector("img");
+function frameLabel(button) {
+  return button.textContent.trim().replace(/^\d+\s*/, "");
+}
+function syncCaptureLabel(button) {
+  const label = frameLabel(button);
+  capture.alt = button.dataset.alt;
+  gallery.querySelector("#frame-name").textContent = label;
+  preview.setAttribute("aria-label", localText("Percorrer captura: ", "Pan screenshot: ") + label);
+}
+document.addEventListener("portfolio:languagechange", () => {
+  syncTheme();
+  setMenu(menu.getAttribute("aria-expanded") === "true");
+  syncCaptureLabel(gallery.querySelector('[data-frame][aria-pressed="true"]'));
+  const feedback = document.querySelector("#feedback");
+  if (feedback.textContent) {
+    feedback.textContent = document.querySelector("#copy").classList.contains("copied")
+      ? localText("E-mail copiado", "Email copied")
+      : localText("E-mail selecionado. Use o comando Copiar do dispositivo.", "Email selected. Use your device’s Copy command.");
+  }
+  scheduleMark();
+});
 let requestedFrame = 0;
 frames.forEach((button) => {
   button.addEventListener("click", async () => {
@@ -130,12 +176,13 @@ frames.forEach((button) => {
       return;
     }
     if (request !== requestedFrame) return;
-    const controls = Array.from(frames);
+    const controls = frameControls;
     const forward = controls.indexOf(button) > controls.findIndex(item => item.getAttribute("aria-pressed") === "true");
     preview.querySelector(".previous-frame")?.remove();
     if (!motion.matches) {
       const previous = capture.cloneNode();
       previous.className = "previous-frame";
+      previous.removeAttribute("data-copy");
       previous.alt = "";
       previous.style.objectPosition = getComputedStyle(capture).objectPosition;
       capture.after(previous);
@@ -147,16 +194,13 @@ frames.forEach((button) => {
       fade.onfinish = () => previous.remove();
     }
     capture.src = next.src;
-    capture.alt = button.dataset.alt;
     if (!motion.matches) {
       capture.animate([{ opacity:.6, transform:forward ? "translateX(4%)" : "translateX(-4%)" }, { opacity:1, transform:"none" }], {
         duration: 260,
         easing: "ease-out",
       });
     }
-    const label = button.textContent.trim().replace(/^\d+\s*/, "");
-    gallery.querySelector("#frame-name").textContent = label;
-    preview.setAttribute("aria-label", "Percorrer captura: " + label);
+    syncCaptureLabel(button);
     preview.dataset.pan = "start";
     preview.setAttribute("aria-pressed", "false");
     frames.forEach((item) =>
@@ -168,7 +212,7 @@ gallery.querySelector(".frames").addEventListener("keydown", event => {
   const direction = {ArrowLeft:-1, ArrowRight:1}[event.key];
   if (!direction || !event.target.matches("[data-frame]")) return;
   event.preventDefault();
-  const index = Array.from(frames).indexOf(event.target);
+  const index = frameControls.indexOf(event.target);
   const next = frames[(index + direction + frames.length) % frames.length];
   next.focus(); next.click();
 });
@@ -300,4 +344,48 @@ for (const control of document.querySelectorAll("nav a,.btn,.text-link")) {
     node.replaceWith(label);
     label.append(node);
   }
+}
+
+
+// The inline gallery and full-screen viewer share the same capture list.
+const viewer = document.querySelector("#capture-viewer");
+const expandGallery = document.querySelector("#expand-gallery");
+if (typeof viewer.showModal === "function") {
+  expandGallery.hidden = false;
+  const pane = viewer.querySelector(".viewer-image");
+  const fullImage = pane.querySelector("img");
+  const zoom = viewer.querySelector("#viewer-zoom");
+  let current = 0;
+
+  function showFrame(index) {
+    current = (index + frames.length) % frames.length;
+    const button = frames[current];
+    fullImage.src = "assets/" + button.dataset.frame + ".webp";
+    fullImage.alt = button.dataset.alt;
+    const label = frameLabel(button);
+    viewer.querySelector("#viewer-status").textContent = (current+1)+" / "+frames.length+" · "+label;
+    pane.classList.remove("zoomed");
+    zoom.setAttribute("aria-pressed","false");
+    pane.scrollTop = pane.scrollLeft = 0;
+  }
+  document.addEventListener("portfolio:languagechange", () => {
+    if (viewer.open) showFrame(current);
+  });
+  expandGallery.addEventListener("click", () => {
+    showFrame(frameControls.findIndex(button => button.getAttribute("aria-pressed")==="true"));
+    viewer.showModal();
+  });
+  zoom.addEventListener("click", () => zoom.setAttribute("aria-pressed",pane.classList.toggle("zoomed")));
+  viewer.querySelector("#viewer-close").addEventListener("click", () => viewer.close());
+  viewer.querySelector("#viewer-prev").addEventListener("click", () => showFrame(current-1));
+  viewer.querySelector("#viewer-next").addEventListener("click", () => showFrame(current+1));
+  viewer.addEventListener("keydown", event => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    showFrame(current + (event.key === "ArrowRight" ? 1 : -1));
+  });
+  viewer.addEventListener("close", () => {
+    frames[current].click();
+    expandGallery.focus({preventScroll:true});
+  });
 }

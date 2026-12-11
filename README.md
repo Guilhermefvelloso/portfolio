@@ -4,7 +4,7 @@ Portfólio pessoal desenvolvido para apresentar minha trajetória em Engenharia 
 
 O projeto possui uma identidade visual moderna, com design editorial, elementos tridimensionais, animações interativas e uma interface responsiva.
 
-**Site publicado:** https://portfolio-guilhermefevelloso.vercel.app/
+**Site publicado** — [Português](https://portfolio-guilhermefevelloso.vercel.app/) · [English](https://portfolio-guilhermefevelloso.vercel.app/en.html)
 
 ## Tecnologias utilizadas
 
@@ -21,17 +21,22 @@ O projeto possui uma identidade visual moderna, com design editorial, elementos 
 ## Funcionalidades
 
 - Design responsivo para computadores, tablets e smartphones.
-- Alternância entre tema claro e escuro.
+- Portfólio em português e inglês com seletor de idioma e preferência persistente.
+- Transição circular entre os temas claro e escuro.
 - Armazenamento da preferência de tema com LocalStorage.
 - Animações cinematográficas sincronizadas com a rolagem.
 - Objeto tridimensional interativo com rotação, iluminação e inércia.
 - Tipografia interativa nos títulos das seções.
 - Iluminação dinâmica que acompanha o cursor.
 - Cards de tecnologias com profundidade e interação por proximidade.
-- Galeria interativa de projetos com perspectiva tridimensional.
+- Galeria de projetos com perspectiva tridimensional, visualização ampliada, zoom e navegação por teclado.
+- Destaques técnicos do EcoFlow Manager sobre banco de dados, telemetria IoT, monitoramento em tempo real e previsão solar.
 - Movimento vertical das imagens ao passar o mouse.
 - Download do currículo em PDF.
-- Integração com redes sociais.
+- Links externos para projetos e redes sociais abertos em novas abas.
+- Botão para retornar ao início.
+- SEO e compartilhamento social com metadados específicos para cada idioma.
+- Cabeçalhos de segurança para hospedagem estática.
 - Funcionalidade para copiar o e-mail.
 - Suporte à preferência por movimento reduzido.
 
@@ -46,7 +51,11 @@ O projeto envolve desenvolvimento full-stack, integração com APIs externas, ba
 
 ## Estrutura do projeto
 
-- `index.html` — Estrutura e conteúdo do portfólio.
+- `index.html` e `en.html` — Páginas estáticas em português e inglês.
+- `assets/language.js` — Alternância de idioma e persistência da preferência.
+- `assets/portfolio-social.jpg` — Capa de compartilhamento social.
+- `robots.txt` e `sitemap.xml` — Orientações de rastreamento e URLs públicas.
+- `vercel.json` — Cabeçalhos de segurança da hospedagem.
 - `style.css` — Identidade visual, responsividade e animações.
 - `script.js` — Interações e funcionalidades.
 - `assets/` — Imagens, ícones, fontes e currículo.

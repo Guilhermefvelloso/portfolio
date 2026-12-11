@@ -1181,3 +1181,159 @@ footer .wrap {
   }
   .block h2:hover .wordmask { overflow-clip-margin:6px; }
 }
+/* Native top layer keeps focus in the viewer and covers the sticky navigation. */
+#capture-viewer {
+  position:fixed; inset:0; margin:0; width:100%; height:100%; height:100dvh;
+  max-width:none; max-height:none; border:0; padding:0; color:var(--ink);
+  background:var(--bg); overflow:hidden;
+}
+#capture-viewer[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
+body:has(#capture-viewer[open]) { overflow:hidden; }
+#capture-viewer::backdrop { background:var(--bg); }
+.viewer-bar,.viewer-controls {
+  display:flex; align-items:center; gap:12px; justify-content:space-between;
+  padding:8px max(16px,4vw); background:var(--bg);
+}
+.viewer-bar { position:static; border-bottom:1px solid var(--line); }
+.viewer-bar h2 { font-size:clamp(1rem,2vw,1.4rem); }
+.viewer-controls {
+  border-top:1px solid var(--line); justify-content:center;
+  padding-bottom:max(8px,env(safe-area-inset-bottom)); font-size:.9rem;
+}
+#viewer-status { text-align:center; min-width:9em; }
+.viewer-image { overflow:auto; overscroll-behavior:contain; background:var(--surface); }
+.viewer-image:focus-visible { outline:3px solid var(--accent); outline-offset:-3px; }
+.viewer-image img { display:block; width:100%; max-width:1400px; height:auto; margin:auto; }
+.viewer-image.zoomed img { width:auto; min-width:155%; max-width:none; }
+#capture-viewer button,#expand-gallery {
+  min-width:44px; min-height:44px; padding:0 12px; border:1px solid var(--line); border-radius:6px;
+}
+#capture-viewer button:hover,#viewer-zoom[aria-pressed="true"] { color:var(--onaccent); background:var(--accent); }
+#expand-gallery { margin-left:auto; order:1; color:#eff7f1; border-color:#829b91; }
+#expand-gallery:hover { background:#344c43; }
+.gallery .framebar { flex-wrap:wrap; justify-content:flex-start; padding-block:8px; }
+#frame-name { margin-left:0; }
+#back-top {
+  position:fixed; z-index:8; inset:auto max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) auto;
+  width:44px; height:44px; display:grid; place-items:center; border:1px solid var(--line);
+  border-radius:50%; background:var(--bg); color:var(--accent); font-size:1.3rem;
+  box-shadow:0 3px 14px #11182722;
+}
+#back-top[hidden] { display:none; }
+#back-top:hover { border-color:var(--accent); }
+@media (prefers-reduced-motion:no-preference) {
+  #back-top { animation:top-appear .25s ease-out; }
+  @keyframes top-appear { from {opacity:0;transform:translateY(8px)} }
+  ::view-transition-old(root),::view-transition-new(root) { animation:none; mix-blend-mode:normal; }
+  ::view-transition-new(root) { animation:theme-circle .42s cubic-bezier(.2,.7,.3,1) both; }
+  @keyframes theme-circle {
+    from {clip-path:circle(0 at var(--theme-origin))}
+    to {clip-path:circle(var(--theme-radius) at var(--theme-origin))}
+  }
+}
+@media (max-width:740px) {
+  .js nav.open { max-height:calc(100dvh - 68px); overflow-y:auto; }
+  nav a,.frames button,.switches button,#copy { min-height:44px; }
+  .switches button,#copy { min-width:44px; }
+  .viewer-controls { gap:5px; padding-inline:8px; }
+  footer .wrap { padding-right:50px; }
+}
+
+.switching-theme :is(body,header,section,.btn,.group li) { transition-duration:0s; }
+
+/* Project specifications share the technology cards' palette and motion. */
+.project-highlights {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  margin:0 0 20px;
+}
+.project-highlights > div {
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:var(--tile);
+}
+.project-highlights dt {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:.83rem;
+  font-weight:700;
+  line-height:1.35;
+}
+.project-highlights .icon { color:var(--accent); font-size:1rem; }
+.project-highlights dd { margin:5px 0 0; color:var(--muted); font-size:.86rem; }
+.project + .project { margin-top:clamp(40px,6vw,80px); }
+
+.language-switch {
+  display:inline-flex;
+  align-items:center;
+  gap:2px;
+  padding-inline:3px;
+  border:1px solid var(--line);
+  border-radius:100px;
+}
+.language-switch a {
+  display:grid;
+  min-width:32px;
+  min-height:40px;
+  place-items:center;
+  position:relative;
+  isolation:isolate;
+  border-radius:100px;
+  color:var(--muted);
+  font:650 .76rem/1 var(--mono);
+  text-decoration:none;
+}
+.language-switch a[aria-current="true"] { color:var(--onaccent); }
+.language-switch a[aria-current="true"]::before {
+  content:"";
+  position:absolute;
+  inset:5px 0;
+  border-radius:inherit;
+  background:var(--accent);
+  z-index:-1;
+}
+.language-switch a:not([aria-current="true"]):hover { color:var(--accent); }
+.language-switch a:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .project-highlights > div,
+  .project-highlights .icon { transition:transform .22s ease-out, border-color .22s, box-shadow .22s; }
+  .project-highlights > div:hover {
+    transform:translateY(-3px);
+    border-color:var(--accent);
+    box-shadow:0 5px 14px color-mix(in srgb,var(--accent) 12%,transparent);
+  }
+  .project-highlights > div:hover .icon { transform:translateY(-1px) scale(1.1); }
+}
+@media (max-width:970px) {
+  .project-highlights { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (min-width:741px) and (max-width:819px) {
+  .bar { gap:14px; }
+  .bar nav { gap:12px; }
+}
+@media (max-width:740px) {
+  .language-switch a { min-height:44px; }
+  .project-highlights > div { padding:10px; }
+  .project-highlights dt { align-items:baseline; gap:5px; }
+}
+@media (max-width:440px) {
+  .bar .brand {
+    display:block;
+    position:relative;
+    flex:1;
+    margin-right:8px;
+    padding-left:38px;
+    line-height:1.12;
+  }
+  .bar .brand img { position:absolute; top:50%; left:0; transform:translateY(-50%); }
+}
+@media (max-width:350px) {
+  .bar { width:calc(100% - 20px); }
+  .project-highlights > div { padding-inline:8px; }
+  .project-highlights dt { gap:4px; }
+  .project-highlights .icon { font-size:.94rem; }
+}

@@ -22,51 +22,6 @@ if (window.gsap && window.ScrollTrigger) {
       gsap.fromTo(rail,{"--rule":"0%"},{"--rule":"100%",ease:"none",
         scrollTrigger:{trigger:rail,start:"top 100%",end:"top 65%",scrub:true}});
     }
-    const split = [];
-    const titleEvents = new AbortController();
-    for (const heading of document.querySelectorAll(".block h2, .featured .project-text h3")) {
-      const line = heading.querySelector(".wordmask > span") || heading;
-      const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
-      const nodes = [];
-      while (walker.nextNode()) nodes.push(walker.currentNode);
-      const words = [];
-      for (const node of nodes) {
-        const parts = node.data.split(/(\s+)/).filter(Boolean).map(part => {
-          if (!part.trim()) return document.createTextNode(part);
-          const word = document.createElement("span");
-          word.className = "reveal-word";
-          const ink = document.createElement("span");
-          ink.className = "title-ink";
-          ink.textContent = part;
-          word.append(ink);
-          words.push(word); return word;
-        });
-        node.replaceWith(...parts);
-        split.push(() => parts[0].replaceWith(node));
-        split.push(() => parts.slice(1).forEach(part=>part.remove()));
-      }
-      // Use the same opposing horizontal layers as the two lines in the hero.
-      // CSS translate composes with the reveal tween's transform.
-      words.forEach((word, i) => word.style.setProperty("--depth", i % 2 ? "12px" : "-8px"));
-      function follow(event) {
-        if (event.pointerType !== "mouse") return;
-        const box = heading.getBoundingClientRect();
-        const x = gsap.utils.clamp(-.5, .5, (event.clientX-box.left)/box.width-.5);
-        heading.style.setProperty("--title-x", x.toFixed(3));
-      }
-      function rest() { heading.style.removeProperty("--title-x"); }
-      const options = {passive:true, signal:titleEvents.signal};
-      heading.addEventListener("pointermove", follow, options);
-      heading.addEventListener("pointerleave", rest, options);
-      heading.addEventListener("pointercancel", rest, options);
-      window.addEventListener("blur", rest, options);
-      split.push(rest);
-      if (line === heading) continue;
-      const closing = heading.closest(".contact");
-      gsap.from(words,{yPercent:closing ? 130 : 105,rotation:closing ? -11 : 7,
-        scale:closing ? .88 : 1,transformOrigin:"left bottom",stagger:closing ? .19 : .12,duration:closing ? 1 : .85,ease:"power3.out",
-        scrollTrigger:{trigger:heading,start:"top 94%",once:true}});
-    }
     for (const group of document.querySelectorAll(".group")) {
       gsap.from(group.querySelectorAll("li"),{y:38,rotationX:-37,scale:.89,opacity:.22,stagger:{each:.07,from:"start"},duration:.7,ease:"back.out(1.12)",
         clearProps:"transform,opacity",scrollTrigger:{trigger:group,start:"top 94%",once:true}});
@@ -83,6 +38,74 @@ if (window.gsap && window.ScrollTrigger) {
     gsap.from(".contact .email",{xPercent:-5,clipPath:"inset(0 45% 0 0)",duration:.85,
       scrollTrigger:{trigger:".contact .email",start:"top 99%",once:true}});
     document.fonts.ready.then(()=>ScrollTrigger.refresh());
-    return () => {titleEvents.abort();html.classList.remove("choreographed");split.forEach(restore=>restore())};
+    return () => html.classList.remove("choreographed");
+  });
+  // Translation replaces words inside the titles. Rebuild only those tweens.
+  const revealedTitles = new WeakSet();
+  let titles;
+  function bindTitles(reveal = true) {
+    titles = gsap.matchMedia();
+    titles.add("(prefers-reduced-motion: no-preference)", () => {
+      const split = [];
+      const titleEvents = new AbortController();
+      for (const heading of document.querySelectorAll(".block h2, .featured .project-text h3")) {
+        const line = heading.querySelector(".wordmask > span") || heading;
+        const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        const words = [];
+        for (const node of nodes) {
+          const parts = node.data.split(/(\s+)/).filter(Boolean).map(part => {
+            if (!part.trim()) return document.createTextNode(part);
+            const word = document.createElement("span");
+            word.className = "reveal-word";
+            const ink = document.createElement("span");
+            ink.className = "title-ink";
+            ink.textContent = part;
+            word.append(ink);
+            words.push(word); return word;
+          });
+          if (!parts.length) continue;
+          node.replaceWith(...parts);
+          split.push(() => parts[0].replaceWith(node));
+          split.push(() => parts.slice(1).forEach(part=>part.remove()));
+        }
+        // Use the same opposing horizontal layers as the two lines in the hero.
+        // CSS translate composes with the reveal tween's transform.
+        words.forEach((word, i) => word.style.setProperty("--depth", i % 2 ? "12px" : "-8px"));
+        function follow(event) {
+          if (event.pointerType !== "mouse") return;
+          const box = heading.getBoundingClientRect();
+          const x = gsap.utils.clamp(-.5, .5, (event.clientX-box.left)/box.width-.5);
+          heading.style.setProperty("--title-x", x.toFixed(3));
+        }
+        function rest() { heading.style.removeProperty("--title-x"); }
+        const options = {passive:true, signal:titleEvents.signal};
+        heading.addEventListener("pointermove", follow, options);
+        heading.addEventListener("pointerleave", rest, options);
+        heading.addEventListener("pointercancel", rest, options);
+        window.addEventListener("blur", rest, options);
+        split.push(rest);
+        if (line === heading || revealedTitles.has(heading)) continue;
+        if (!reveal && heading.getBoundingClientRect().top < innerHeight) {
+          revealedTitles.add(heading);
+          continue;
+        }
+        const closing = heading.closest(".contact");
+        gsap.from(words,{yPercent:closing ? 130 : 105,rotation:closing ? -11 : 7,
+          scale:closing ? .88 : 1,transformOrigin:"left bottom",stagger:closing ? .19 : .12,duration:closing ? 1 : .85,ease:"power3.out",
+          scrollTrigger:{trigger:heading,start:"top 94%",once:true,onEnter:() => revealedTitles.add(heading)}});
+      }
+      return () => {
+        titleEvents.abort();
+        split.forEach(restore => restore());
+      };
+    });
+  }
+  bindTitles();
+  document.addEventListener("portfolio:beforelanguagechange", () => titles.revert());
+  document.addEventListener("portfolio:languagechange", () => {
+    bindTitles(false);
+    ScrollTrigger.refresh();
   });
 }
