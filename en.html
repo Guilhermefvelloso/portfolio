@@ -6,7 +6,7 @@
     <title>Guilherme Ferreira Velloso — Portfolio</title>
     <meta
       name="description"
-      content="Explore EcoFlow Manager and the projects, skills and background of software engineering student Guilherme Ferreira Velloso."
+      content="Explore EcoFlow Manager, Hidra and the technical skills of software engineering student Guilherme Ferreira Velloso."
     />
     <meta
       property="og:title"
@@ -17,7 +17,7 @@
     <meta property="og:locale:alternate" content="pt_BR" />
     <meta
       property="og:description"
-      content="Software engineering, systems development and solar monitoring with IoT."
+      content="EcoFlow Manager and Hidra — IoT solar monitoring and hydraulic engineering calculations."
     />
     <link rel="alternate" hreflang="pt-BR" href="https://portfolio-guilhermefevelloso.vercel.app/" />
     <link rel="alternate" hreflang="en" href="https://portfolio-guilhermefevelloso.vercel.app/en.html" />
@@ -526,44 +526,28 @@
         <div class="wrap">
           <h2>
             <span class="wordmask"
-              ><span data-copy="projeto-em">Featured <em data-copy="foco">project.</em></span></span
+              ><span data-copy="projeto-em">Featured <em data-copy="foco">projects.</em></span></span
             >
           </h2>
-          <article class="project featured">
+          <article class="project featured ecoflow" aria-labelledby="ecoflow-title">
             <div class="project-text">
-              <p data-copy="projeto-01-energia-solar-iot" class="eyebrow">Project 01 / Solar energy · IoT</p>
-              <h3>EcoFlow Manager</h3>
-              <p data-copy="uma-plataforma-de-monitoramento-e-gerenciamento">
-                <strong>EcoFlow Manager</strong> is an IoT platform for monitoring and managing solar energy. The project brings together full-stack development, external APIs, a database, real-time monitoring and analysis of energy generation data.
-              </p>
-              <p class="stack">
-                HTML · CSS · JavaScript · Node.js · Express.js · PostgreSQL ·
-                Docker · Socket.IO · ESP32 · Open-Meteo
-              </p>
-              <div class="actions">
-                <a data-copy="abrir-projeto"
-                  class="btn primary"
-                  href="https://ecoflow-manager.vercel.app/" target="_blank" rel="noopener noreferrer"
-                  >Open project
-                  <i
-                    aria-hidden="true"
-                    class="icon"
-                    style="
-                      --icon: url(&quot;assets/icons/arrow-up-right.svg&quot;);
-                    "
-                  ></i></a
-                ><a data-copy="repositorio"
-                  class="text-link"
-                  href="https://github.com/Guilhermefvelloso/ecoflow-manager" target="_blank" rel="noopener noreferrer"
-                  >Repository
-                  <i
-                    aria-hidden="true"
-                    class="icon"
-                    style="
-                      --icon: url(&quot;assets/icons/arrow-up-right.svg&quot;);
-                    "
-                  ></i
-                ></a>
+              <div class="project-heading">
+                <p data-copy="ecoflow-eyebrow" class="eyebrow">Project 01 / Solar energy · IoT</p>
+                <h3 id="ecoflow-title">EcoFlow Manager</h3>
+              </div>
+              <div class="project-details">
+                <p data-copy="ecoflow-description">An IoT platform for monitoring and managing solar energy. The project brings together full-stack development, external APIs, a database, real-time monitoring and analysis of energy generation data.</p>
+                <p class="stack">HTML · CSS · JavaScript · Node.js · Express.js · PostgreSQL · Docker · Socket.IO · ESP32 · Open-Meteo</p>
+                <div class="actions">
+                  <a data-copy="ecoflow-open" aria-label="Open project — EcoFlow Manager" class="btn primary" href="https://ecoflow-manager.vercel.app/" target="_blank" rel="noopener noreferrer">
+                    Open project
+                    <i aria-hidden="true" class="icon" style="--icon:url('assets/icons/arrow-up-right.svg')"></i>
+                  </a>
+                  <a data-copy="ecoflow-repo" aria-label="Repository — EcoFlow Manager" class="text-link" href="https://github.com/Guilhermefvelloso/ecoflow-manager" target="_blank" rel="noopener noreferrer">
+                    Repository
+                    <i aria-hidden="true" class="icon" style="--icon:url('assets/icons/arrow-up-right.svg')"></i>
+                  </a>
+                </div>
               </div>
             </div>
             <dl data-copy="destaques-tecnicos" class="project-highlights" aria-label="Technical highlights">
@@ -572,55 +556,109 @@
               <div><dt data-copy="monitoramento-em-tempo-real"><i class="icon" aria-hidden="true" style="--icon:url('assets/icons/socketio.svg')"></i>Real-time monitoring</dt><dd>Socket.IO</dd></div>
               <div><dt data-copy="integracao-com-apis"><i class="icon" aria-hidden="true" style="--icon:url('assets/icons/layers.svg')"></i>API integration</dt><dd data-copy="open-meteo-e-previsao-solar">Open-Meteo and solar forecasting</dd></div>
             </dl>
-            <div class="gallery">
-              <div class="framebar">
-                <span>EcoFlow Manager</span>
-                <span data-copy="visao-geral" id="frame-name" aria-live="polite">Overview</span>
-                <button data-copy="ampliar" type="button" id="expand-gallery" aria-haspopup="dialog" hidden>Expand <span aria-hidden="true">↗</span></button>
-              </div>
-              <button data-copy="percorrer-imagem-de-ecoflow-manager"
-                type="button"
-                class="preview"
-                aria-label="Pan across the EcoFlow Manager screenshot"
-                aria-pressed="false"
-              >
-                <span class="crop"
-                  ><img data-copy="visao-geral-da-plataforma-de-monitoramento"
-                    src="assets/ecoflow.webp"
-                    loading="lazy"
-                    alt="Overview of the solar monitoring platform" /></span
-                ><span data-copy="percorrer-imagem" class="preview-label"
-                  ><i
-                    aria-hidden="true"
-                    class="icon"
-                    style="--icon: url(&quot;assets/icons/arrow-down.svg&quot;)"
-                  ></i>
-                  Pan screenshot</span
-                >
-              </button>
-              <div data-copy="capturas-do-ecoflow-manager" class="frames" aria-label="EcoFlow Manager screenshots">
-                <button data-copy="visao-geral-da-plataforma-de-monitoramento-2"
-                  type="button"
-                  data-frame="ecoflow"
-                  data-alt="Overview of the solar monitoring platform"
-                  aria-pressed="true"
-                >
-                  <small>01</small> Overview</button
-                ><button data-copy="potencial-solar-estimado-curva-horaria-e"
-                  type="button"
-                  data-frame="geracao"
-                  data-alt="Estimated solar potential, hourly curve and a two-day comparison in EcoFlow"
-                  aria-pressed="false"
-                >
-                  <small>02</small> Generation</button
-                ><button data-copy="tela-de-clima-e-previsao-do"
-                  type="button"
-                  data-frame="clima"
-                  data-alt="Weather and forecast screen in EcoFlow"
-                  aria-pressed="false"
-                >
-                  <small>03</small> Forecast
+            <div class="gallery-stage">
+              <div class="gallery" role="group" aria-labelledby="ecoflow-title">
+                <div class="framebar">
+                  <span>EcoFlow Manager</span>
+                  <span class="frame-name" aria-live="polite" data-copy="ecoflow-current">Overview</span>
+                  <button data-copy="ecoflow-expand" type="button" class="expand-gallery" aria-label="Expand screenshots of EcoFlow Manager" aria-haspopup="dialog" hidden>Expand <span aria-hidden="true">↗</span></button>
+                </div>
+                <button type="button" class="preview" aria-pressed="false">
+                  <span class="crop">
+                    <img data-copy="ecoflow-image" src="assets/ecoflow.webp" loading="lazy" decoding="async" alt="Energy dashboard with solar potential, weather and a seven-day forecast" />
+                  </span>
+                  <span data-copy="ecoflow-pan" class="preview-label">
+                    <i aria-hidden="true" class="icon" style="--icon:url('assets/icons/arrow-down.svg')"></i>
+                    Pan screenshot
+                  </span>
                 </button>
+                <div data-copy="ecoflow-controls" class="frames" role="group" aria-label="Screenshots of EcoFlow Manager">
+                  <button data-copy="frame-ecoflow" type="button" data-frame="ecoflow"
+                    data-alt="Energy dashboard with solar potential, weather and a seven-day forecast" aria-pressed="true">
+                    <small>01</small> Overview
+                  </button>
+                  <button data-copy="frame-geracao" type="button" data-frame="geracao"
+                    data-alt="Monthly history of simulated power and hourly solar potential" aria-pressed="false">
+                    <small>02</small> Generation
+                  </button>
+                  <button data-copy="frame-clima" type="button" data-frame="clima"
+                    data-alt="Current conditions, hourly power and seven-day solar forecast" aria-pressed="false">
+                    <small>03</small> Forecast
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="project featured hidra" aria-labelledby="hidra-title">
+            <div class="project-text">
+              <div class="project-heading">
+                <p data-copy="hidra-eyebrow" class="eyebrow">Project 02 / Engineering · Software</p>
+                <h3 id="hidra-title">Hidra</h3>
+              </div>
+              <div class="project-details">
+                <p data-copy="hidra-description">Engineering software that automates equivalent length calculations for piping systems. It combines a technical catalog of fittings with input validation, automated calculations and PDF calculation reports.</p>
+                <p data-copy="hidra-history">Originally developed for the Transport Phenomena course at Universidade de Vassouras, Hidra grew into an open-source web application with a modular architecture and an interactive interface.</p>
+                <p class="stack" data-copy="hidra-stack">HTML · CSS · JavaScript · Node.js  </p>
+                <div class="actions">
+                  <a data-copy="hidra-open" aria-label="Open project — Hidra" class="btn primary" href="https://hidra-flax.vercel.app/" target="_blank" rel="noopener noreferrer">
+                    Open project
+                    <i aria-hidden="true" class="icon" style="--icon:url('assets/icons/arrow-up-right.svg')"></i>
+                  </a>
+                  <a data-copy="hidra-repo" aria-label="Repository — Hidra" class="text-link" href="https://github.com/Guilhermefvelloso/hidra" target="_blank" rel="noopener noreferrer">
+                    Repository
+                    <i aria-hidden="true" class="icon" style="--icon:url('assets/icons/arrow-up-right.svg')"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <dl data-copy="hidra-highlights" class="project-highlights" aria-label="Technical highlights">
+              <div>
+                <dt data-copy="hidra-title-0"><i class="icon" aria-hidden="true" style="--icon:url('assets/icons/brain-circuit.svg')"></i>Calculation engine</dt>
+                <dd data-copy="hidra-detail-0">Numerical precision and data validation.</dd>
+              </div>
+              <div>
+                <dt data-copy="hidra-title-1"><i class="icon" aria-hidden="true" style="--icon:url('assets/icons/layers.svg')"></i>Component catalog</dt>
+                <dd data-copy="hidra-detail-1">1,088 reference coefficients and 57 component images.</dd>
+              </div>
+              <div>
+                <dt data-copy="hidra-title-2"><i class="icon" aria-hidden="true" style="--icon:url('assets/icons/download.svg')"></i>Calculation report</dt>
+                <dd data-copy="hidra-detail-2">Reports ready to export as PDFs.</dd>
+              </div>
+              <div>
+                <dt data-copy="hidra-title-3"><i class="icon" aria-hidden="true" style="--icon:url('assets/icons/git.svg')"></i>Software quality</dt>
+                <dd data-copy="hidra-detail-3">34 automated tests.</dd>
+              </div>
+            </dl>
+            <div class="gallery-stage">
+              <div class="gallery" role="group" aria-labelledby="hidra-title">
+                <div class="framebar">
+                  <span>Hidra</span>
+                  <span class="frame-name" aria-live="polite" data-copy="hidra-current">Calculator</span>
+                  <button data-copy="hidra-expand" type="button" class="expand-gallery" aria-label="Expand screenshots of Hidra" aria-haspopup="dialog" hidden>Expand <span aria-hidden="true">↗</span></button>
+                </div>
+                <button type="button" class="preview" aria-pressed="false">
+                  <span class="crop">
+                    <img data-copy="hidra-image" src="assets/hidra.webp" loading="lazy" decoding="async" alt="Hidra calculator with three types of fittings and a total length of 17.80 m" />
+                  </span>
+                  <span data-copy="hidra-pan" class="preview-label">
+                    <i aria-hidden="true" class="icon" style="--icon:url('assets/icons/arrow-down.svg')"></i>
+                    Pan screenshot
+                  </span>
+                </button>
+                <div data-copy="hidra-controls" class="frames" role="group" aria-label="Screenshots of Hidra">
+                  <button data-copy="frame-hidra" type="button" data-frame="hidra"
+                    data-alt="Hidra calculator with three types of fittings and a total length of 17.80 m" aria-pressed="true">
+                    <small>01</small> Calculator
+                  </button>
+                  <button data-copy="frame-hidra-tabela" type="button" data-frame="hidra-tabela"
+                    data-alt="Reference table of equivalent lengths by fitting, material and diameter" aria-pressed="false">
+                    <small>02</small> Reference table
+                  </button>
+                  <button data-copy="frame-hidra-memorial" type="button" data-frame="hidra-memorial"
+                    data-alt="Calculation report with fitting subtotals, straight pipe length and a total of 17.80 m" aria-pressed="false">
+                    <small>03</small> Report
+                  </button>
+                </div>
               </div>
             </div>
           </article>

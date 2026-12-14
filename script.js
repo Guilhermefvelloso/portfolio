@@ -137,24 +137,12 @@ document.querySelector("#copy").addEventListener("click", async () => {
       localText("E-mail selecionado. Use o comando Copiar do dispositivo.", "Email selected. Use your device’s Copy command.");
   }
 });
-const gallery = document.querySelector(".gallery");
-const frames = gallery.querySelectorAll("[data-frame]");
-const frameControls = Array.from(frames);
-const preview = gallery.querySelector(".preview");
-const capture = preview.querySelector("img");
 function frameLabel(button) {
   return button.textContent.trim().replace(/^\d+\s*/, "");
-}
-function syncCaptureLabel(button) {
-  const label = frameLabel(button);
-  capture.alt = button.dataset.alt;
-  gallery.querySelector("#frame-name").textContent = label;
-  preview.setAttribute("aria-label", localText("Percorrer captura: ", "Pan screenshot: ") + label);
 }
 document.addEventListener("portfolio:languagechange", () => {
   syncTheme();
   setMenu(menu.getAttribute("aria-expanded") === "true");
-  syncCaptureLabel(gallery.querySelector('[data-frame][aria-pressed="true"]'));
   const feedback = document.querySelector("#feedback");
   if (feedback.textContent) {
     feedback.textContent = document.querySelector("#copy").classList.contains("copied")
@@ -163,60 +151,85 @@ document.addEventListener("portfolio:languagechange", () => {
   }
   scheduleMark();
 });
-let requestedFrame = 0;
-frames.forEach((button) => {
-  button.addEventListener("click", async () => {
-    const request = ++requestedFrame;
-    if (button.getAttribute("aria-pressed") === "true") return;
-    const next = new Image();
-    next.src = "assets/" + button.dataset.frame + ".webp";
-    try {
-      await next.decode();
-    } catch {
-      return;
-    }
-    if (request !== requestedFrame) return;
-    const controls = frameControls;
-    const forward = controls.indexOf(button) > controls.findIndex(item => item.getAttribute("aria-pressed") === "true");
-    preview.querySelector(".previous-frame")?.remove();
-    if (!motion.matches) {
-      const previous = capture.cloneNode();
-      previous.className = "previous-frame";
-      previous.removeAttribute("data-copy");
-      previous.alt = "";
-      previous.style.objectPosition = getComputedStyle(capture).objectPosition;
-      capture.after(previous);
-      const fade = previous.animate([
-        {clipPath:"inset(0)", transform:"scale(1)"},
-        {clipPath:forward ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)",
-          transform:"scale(1.045)",opacity:.72}
-      ], {duration:460,easing:"cubic-bezier(.32,.02,.18,1)",fill:"forwards"});
-      fade.onfinish = () => previous.remove();
-    }
-    capture.src = next.src;
-    if (!motion.matches) {
-      capture.animate([{ opacity:.6, transform:forward ? "translateX(4%)" : "translateX(-4%)" }, { opacity:1, transform:"none" }], {
-        duration: 260,
-        easing: "ease-out",
-      });
-    }
-    syncCaptureLabel(button);
-    preview.dataset.pan = "start";
-    preview.setAttribute("aria-pressed", "false");
-    frames.forEach((item) =>
-      item.setAttribute("aria-pressed", item === button),
-    );
+const viewer = document.querySelector("#capture-viewer");
+for (const gallery of document.querySelectorAll(".gallery")) {
+  const frames = [...gallery.querySelectorAll("[data-frame]")];
+  const preview = gallery.querySelector(".preview");
+  const capture = preview.querySelector("img");
+  function syncCaptureLabel(button) {
+    const label = frameLabel(button);
+    capture.alt = button.dataset.alt;
+    gallery.querySelector(".frame-name").textContent = label;
+    preview.setAttribute("aria-label", localText("Percorrer captura: ", "Pan screenshot: ") + label);
+  }
+
+  function refreshLabel() {
+    syncCaptureLabel(frames.find(button => button.getAttribute("aria-pressed") === "true"));
+  }
+  document.addEventListener("portfolio:languagechange", refreshLabel);
+  refreshLabel();
+
+  let requestedFrame = 0;
+  frames.forEach((button) => {
+    button.addEventListener("click", async () => {
+      const request = ++requestedFrame;
+      if (button.getAttribute("aria-pressed") === "true") return;
+      const next = new Image();
+      next.src = "assets/" + button.dataset.frame + ".webp";
+      try {
+        await next.decode();
+      } catch {
+        return;
+      }
+      if (request !== requestedFrame) return;
+      const forward = frames.indexOf(button) > frames.findIndex(item => item.getAttribute("aria-pressed") === "true");
+      preview.querySelector(".previous-frame")?.remove();
+      if (!motion.matches) {
+        const previous = capture.cloneNode();
+        previous.className = "previous-frame";
+        previous.removeAttribute("data-copy");
+        previous.alt = "";
+        previous.style.objectPosition = getComputedStyle(capture).objectPosition;
+        capture.after(previous);
+        const fade = previous.animate([
+          {clipPath:"inset(0)", transform:"scale(1)"},
+          {clipPath:forward ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)",
+            transform:"scale(1.045)",opacity:.72}
+        ], {duration:460,easing:"cubic-bezier(.32,.02,.18,1)",fill:"forwards"});
+        fade.onfinish = () => previous.remove();
+      }
+      capture.src = next.src;
+      if (!motion.matches) {
+        capture.animate([{ opacity:.6, transform:forward ? "translateX(4%)" : "translateX(-4%)" }, { opacity:1, transform:"none" }], {
+          duration: 260,
+          easing: "ease-out",
+        });
+      }
+      syncCaptureLabel(button);
+      preview.dataset.pan = "start";
+      preview.setAttribute("aria-pressed", "false");
+      frames.forEach((item) =>
+        item.setAttribute("aria-pressed", item === button),
+      );
+    });
   });
-});
-gallery.querySelector(".frames").addEventListener("keydown", event => {
-  const direction = {ArrowLeft:-1, ArrowRight:1}[event.key];
-  if (!direction || !event.target.matches("[data-frame]")) return;
-  event.preventDefault();
-  const index = frameControls.indexOf(event.target);
-  const next = frames[(index + direction + frames.length) % frames.length];
-  next.focus(); next.click();
-});
-preview.addEventListener("pointerenter", () => delete preview.dataset.pan);
+  gallery.querySelector(".frames").addEventListener("keydown", event => {
+    const direction = {ArrowLeft:-1, ArrowRight:1}[event.key];
+    if (!direction || !event.target.matches("[data-frame]")) return;
+    event.preventDefault();
+    const index = frames.indexOf(event.target);
+    const next = frames[(index + direction + frames.length) % frames.length];
+    next.focus(); next.click();
+  });
+  preview.addEventListener("pointerenter", () => delete preview.dataset.pan);
+
+  const expand = gallery.querySelector(".expand-gallery");
+  if (typeof viewer.showModal === "function") {
+    expand.hidden = false;
+    expand.addEventListener("click", () => openViewer(gallery, frames, expand));
+  }
+}
+
 if ("IntersectionObserver" in window) {
   const observer = new IntersectionObserver(
     (entries) => {
@@ -347,11 +360,11 @@ for (const control of document.querySelectorAll("nav a,.btn,.text-link")) {
 }
 
 
-// The inline gallery and full-screen viewer share the same capture list.
-const viewer = document.querySelector("#capture-viewer");
-const expandGallery = document.querySelector("#expand-gallery");
-if (typeof viewer.showModal === "function") {
-  expandGallery.hidden = false;
+// Bind the shared dialog to the selected gallery for the duration of this visit.
+function openViewer(gallery, frames, expand) {
+  const listeners = new AbortController();
+  const options = { signal: listeners.signal };
+  viewer.querySelector("#viewer-title").textContent = gallery.querySelector(".framebar span").textContent;
   const pane = viewer.querySelector(".viewer-image");
   const fullImage = pane.querySelector("img");
   const zoom = viewer.querySelector("#viewer-zoom");
@@ -368,24 +381,21 @@ if (typeof viewer.showModal === "function") {
     zoom.setAttribute("aria-pressed","false");
     pane.scrollTop = pane.scrollLeft = 0;
   }
-  document.addEventListener("portfolio:languagechange", () => {
-    if (viewer.open) showFrame(current);
-  });
-  expandGallery.addEventListener("click", () => {
-    showFrame(frameControls.findIndex(button => button.getAttribute("aria-pressed")==="true"));
-    viewer.showModal();
-  });
-  zoom.addEventListener("click", () => zoom.setAttribute("aria-pressed",pane.classList.toggle("zoomed")));
-  viewer.querySelector("#viewer-close").addEventListener("click", () => viewer.close());
-  viewer.querySelector("#viewer-prev").addEventListener("click", () => showFrame(current-1));
-  viewer.querySelector("#viewer-next").addEventListener("click", () => showFrame(current+1));
+  document.addEventListener("portfolio:languagechange", () => showFrame(current), options);
+  showFrame(frames.findIndex(button => button.getAttribute("aria-pressed") === "true"));
+  viewer.showModal();
+  zoom.addEventListener("click", () => zoom.setAttribute("aria-pressed",pane.classList.toggle("zoomed")), options);
+  viewer.querySelector("#viewer-close").addEventListener("click", () => viewer.close(), options);
+  viewer.querySelector("#viewer-prev").addEventListener("click", () => showFrame(current-1), options);
+  viewer.querySelector("#viewer-next").addEventListener("click", () => showFrame(current+1), options);
   viewer.addEventListener("keydown", event => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
     showFrame(current + (event.key === "ArrowRight" ? 1 : -1));
-  });
+  }, options);
   viewer.addEventListener("close", () => {
+    listeners.abort();
     frames[current].click();
-    expandGallery.focus({preventScroll:true});
-  });
+    expand.focus({preventScroll:true});
+  }, options);
 }

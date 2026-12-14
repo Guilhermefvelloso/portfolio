@@ -26,11 +26,22 @@ if (window.gsap && window.ScrollTrigger) {
       gsap.from(group.querySelectorAll("li"),{y:38,rotationX:-37,scale:.89,opacity:.22,stagger:{each:.07,from:"start"},duration:.7,ease:"back.out(1.12)",
         clearProps:"transform,opacity",scrollTrigger:{trigger:group,start:"top 94%",once:true}});
     }
-    gsap.fromTo(".featured .gallery",{rotationX:17,rotationY:-11,y:54,scale:.88},
-      {rotationX:0,rotationY:0,y:0,scale:1,ease:"none",transformPerspective:1000,
-       scrollTrigger:{trigger:".gallery",start:"top 98%",end:"top 42%",scrub:.45}});
-    gsap.from(".project-text > *",{y:22,stagger:.08,duration:.68,clipPath:"inset(0 0 70% 0)",
-      scrollTrigger:{trigger:".project-text",start:"top 91%",once:true}});
+    for (const project of document.querySelectorAll(".featured")) {
+      const text = project.querySelector(".project-text");
+      const stage = project.querySelector(".gallery-stage");
+      gsap.from(text.children, {
+        y:22, stagger:.08, duration:.68, clipPath:"inset(0 0 70% 0)",
+        scrollTrigger:{trigger:text, start:"top 91%", once:true}
+      });
+      // Measure the stationary stage so the projection never moves its own trigger.
+      gsap.fromTo(stage.querySelector(".gallery"), {
+        transformPerspective:2200, transformOrigin:"50% 50%",
+        rotationX:7, rotationY:-3, scale:.94
+      }, {
+        rotationX:0, rotationY:0, scale:1, ease:"none",
+        scrollTrigger:{trigger:stage, start:"top bottom", end:"top 45%", scrub:true}
+      });
+    }
     gsap.fromTo(".contact",{"--wash":"0%"},{"--wash":"100%",ease:"none",
       scrollTrigger:{trigger:".contact",start:"top 99%",end:"clamp(top 52%)",scrub:.3}});
     gsap.from(".contact-links a",{y:12,stagger:.1,duration:.5,
